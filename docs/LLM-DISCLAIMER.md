@@ -106,7 +106,8 @@ run that stopped early; and it timed the wall clock, which swung two to
 five times with other work on the same machine.
 
 **`1dd1832`: the badges said 36 invariants when the specs held 119.** The
-formula counted distinct ids, and every node numbers its own from V1. It
+formula counted distinct ids, and every node numbers its own invariants from
+the beginning. It
 was copied from a sibling project and looked right until the number was
 quoted in this file and checked.
 
