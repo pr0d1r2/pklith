@@ -26,15 +26,16 @@
     nix-hk.inputs.nixpkgs-lock.follows = "nixpkgs-lock";
     # Spec tooling, pinned to releases. Each follows our nixpkgs-lock and
     # nix-hk so the lock keeps one nixpkgs (flake-lock-graph).
-    microlith.url = "github:pr0d1r2/microlith/v0.7.3";
+    microlith.url = "github:pr0d1r2/microlith/v0.7.6";
     microlith.inputs.nixpkgs-lock.follows = "nixpkgs-lock";
     microlith.inputs.nix-hk.follows = "nix-hk";
     sherd.url = "github:pr0d1r2/sherd/v0.5.1";
     sherd.inputs.nixpkgs-lock.follows = "nixpkgs-lock";
     sherd.inputs.nix-hk.follows = "nix-hk";
-    # itok, for the built-in catalog's `itok` row. microlith already locks
-    # one; following it adds no lock node and keeps a single itok.
-    itok.follows = "microlith/itok";
+    # catalog `itok` row; the rev microlith 0.7.3 locked.
+    itok.url = "github:pr0d1r2/itok/7bb0cc19947eaf45b97cd4d1787df91fddbdda90";
+    itok.inputs.nixpkgs-lock.follows = "nixpkgs-lock";
+    itok.inputs.hk.follows = "nix-hk";
     # A HOLD: its overlay makes `pkgs.cargo-release` 1.1.6, cached above; the
     # channel's 1.1.7 needs rustc 1.97 and the pin ships 1.95. Drop it once
     # the channel's builds (`nix-cargo-release/T2`).
