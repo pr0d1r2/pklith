@@ -13,12 +13,12 @@
 SPEC.md        6600
 dev            7900
 src            6900
-src/catalog    8350
+src/catalog    8450
 src/cli        7300
 src/confirm    7100
 src/cover      7500
 src/detect     7200
-src/gen        7500
+src/gen        7600
 src/hook       7200
 src/lay        7600
 src/legacy     7500
@@ -28,6 +28,6 @@ src/proc       7400
 src/protect    7100
 src/registry   7600
 src/report     7200
-src/rule       7500
+src/rule       7600
 src/scan       7400
-src/seed       7450
+src/seed       7550

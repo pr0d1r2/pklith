@@ -20,7 +20,7 @@
 [![gate hk](https://img.shields.io/badge/gate-hk-6E4AFF)](hk.pkl)
 [![gate steps 41 commit / 49 push](https://img.shields.io/badge/gate_steps-41_commit_%2F_49_push-6E4AFF)](hk.pkl)
 [![coverage floor 100%](https://img.shields.io/badge/coverage_floor-%E2%89%A5100%25-brightgreen)](.coverage)
-[![invariants 137](https://img.shields.io/badge/invariants-137-6E4AFF)](SPEC.md)
+[![invariants 138](https://img.shields.io/badge/invariants-138-6E4AFF)](SPEC.md)
 [![bugs logged 35](https://img.shields.io/badge/bugs_logged-35-6E4AFF)](SPEC.md)
 [![federated nodes 21](https://img.shields.io/badge/federated_nodes-21-6E4AFF)](SPEC.md)
 
