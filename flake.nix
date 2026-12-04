@@ -84,6 +84,11 @@
         });
       # The catalog's cargo checks (nix/catalog.nix).
       own = pkgs: import ./nix/catalog.nix { inherit pkgs nixpkgs; };
+      # pklith's own shell: mkShell past the cargo-release HOLD overlay, with
+      # rust-analyzer and RUST_SRC_PATH beside rustc (nix/rust-shell.nix).
+      rustShell =
+        pkgs: args:
+        (pkgs.extend nix-cargo-release.overlays.default).mkShell (import ./nix/rust-shell.nix pkgs args);
     in
     {
       # The namespace the built-in catalog's `nix` column names
@@ -104,8 +109,9 @@
       # so flake.nix stays under 10 KiB.
       lib.devShell = import ./nix/dev-shell.nix { inherit self systems nix-cargo-release; };
 
-      # lib.devShell on this repository: its tools are on PATH, and its hook
-      # rule holds on a repository with and without `hk.pkl` (T61), in
+      # lib.devShell on this repository: its tools are on PATH, its hook rule
+      # holds with and without `hk.pkl` (T61), and rustc brings rust-analyzer
+      # and RUST_SRC_PATH (T78), in
       # nix/devshell-check.nix so flake.nix stays under 10 KiB.
       checks = forAll (pkgs: {
         devshell = import ./nix/devshell-check.nix {
@@ -113,6 +119,19 @@
           shell = self.lib.devShell {
             inherit pkgs;
             src = ./.;
+          };
+          rust = self.lib.devShell {
+            inherit pkgs;
+            src = ./.;
+            packages = [ pkgs.rustc ];
+          };
+          listed = self.lib.devShell {
+            inherit pkgs;
+            src = ./.;
+            packages = [
+              pkgs.rustc
+              pkgs.rust-analyzer
+            ];
           };
         };
       });
@@ -152,7 +171,8 @@
       });
 
       devShells = forAll (pkgs: {
-        default = (pkgs.extend nix-cargo-release.overlays.default).mkShell {
+        # rustc brings rust-analyzer and RUST_SRC_PATH (nix/rust-shell.nix, V37).
+        default = rustShell pkgs {
           packages = [
             pkgs.rustc
             pkgs.cargo

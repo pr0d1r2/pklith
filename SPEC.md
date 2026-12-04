@@ -212,7 +212,7 @@ T74|x|x86_64-darwin in flake `systems` (age-plugin-se T32). microlith, itok ⊥ 
 T75|.|OWNER: x86_64-darwin CI job; cold cache|V8
 T76|.|nixpkgs 26.05 = last w/ x86_64-darwin (warned 2026-10-21): decide before bump past it|T74
 T77|x|bench budgets scale by calibration (#114)|V27
-T78|.|rustc in `lib.devShell` & own devShell → + rust-analyzer, `RUST_SRC_PATH` (`nix/rust-shell.nix`); `checks.devshell` asserts|V37
+T78|x|rustc in `lib.devShell` & own devShell → + rust-analyzer, `RUST_SRC_PATH` (`nix/rust-shell.nix`); `checks.devshell` asserts|V37
 
 ## §B BUGS
 

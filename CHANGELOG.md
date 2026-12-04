@@ -8,6 +8,16 @@ the bytes pklith emits for the same inputs is at least a minor version
 
 ## [Unreleased]
 
+### Added
+
+- `lib.devShell` gives a shell whose packages include `rustc` the
+  `rust-analyzer` of the same nixpkgs and sets `RUST_SRC_PATH` to its std
+  sources, so an editor resolves std with no per-repository setup. A
+  shell without `rustc` gets neither. A `rust-analyzer` you already list
+  is not added twice, and a `RUST_SRC_PATH` set with `overrideAttrs` on
+  the result still wins, so existing flakes keep working; both can now
+  be dropped.
+
 ### Fixed
 
 - A step that runs `bundle exec <gem>` now reports a gem missing from the
