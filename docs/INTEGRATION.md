@@ -39,6 +39,10 @@ coverage and hook materialization move to pklith.
 }
 ```
 
+Extra tools go in `packages`. When they include `rustc`, the shell also
+gets `rust-analyzer` and sets `RUST_SRC_PATH` to the standard library's
+sources, so an editor's Rust support works without more setup.
+
 With an `.envrc` holding `use flake`, `direnv allow` enters it on `cd`.
 Supported systems are aarch64-darwin, x86_64-darwin, x86_64-linux and
 aarch64-linux; asking `lib.devShell` for another fails naming these.

@@ -3,7 +3,9 @@
 # pklith's pinned catalog so the tools are the ones pklith was proven
 # against. Hooks are switched on only once `hk.pkl` exists, so no stub
 # config ever gates a commit (V22); `pklith seed` writes the tracked
-# `.githooks/` they point at. flake.nix `lib.devShell` is this file.
+# `.githooks/` they point at. With rustc among the packages the shell also
+# carries rust-analyzer and RUST_SRC_PATH (nix/rust-shell.nix, V37).
+# flake.nix `lib.devShell` is this file.
 {
   self,
   systems,
@@ -25,18 +27,20 @@ let
   };
   generated = src + "/nix/pklith.nix";
 in
-shellPkgs.mkShell {
-  packages = [
-    catalog.hk
-    catalog.pkl
-    catalog.git
-    self.packages.${system}.default
-  ]
-  ++ (if builtins.pathExists generated then import generated catalog else [ ])
-  ++ packages;
-  shellHook = ''
-    if [ -f hk.pkl ] && [ -d .githooks ] && [ "$(git config --local core.hooksPath)" != .githooks ]; then
-      git config --local core.hooksPath .githooks
-    fi
-  '';
-}
+shellPkgs.mkShell (
+  import ./rust-shell.nix shellPkgs {
+    packages = [
+      catalog.hk
+      catalog.pkl
+      catalog.git
+      self.packages.${system}.default
+    ]
+    ++ (if builtins.pathExists generated then import generated catalog else [ ])
+    ++ packages;
+    shellHook = ''
+      if [ -f hk.pkl ] && [ -d .githooks ] && [ "$(git config --local core.hooksPath)" != .githooks ]; then
+        git config --local core.hooksPath .githooks
+      fi
+    '';
+  }
+)
