@@ -64,7 +64,7 @@ self|.|-
 - file: `.pklith` → registry: types, checks, rules, plural, exempt (src/registry)
 - file: `hk.pkl`, `pkl/Config.pkl`, `.githooks/*`, `.context-limits`, `.typos.toml`, `flake.nix`, `AGENTS.md` → this repo's guardrails
 - env: `LEFTHOOK_LINTER_COVERAGE_DOC`, `LEFTHOOK_LINTER_COVERAGE_ROOT`, `LEFTHOOK_UNIT_COVERAGE_CONFIG`, `LEFTHOOK_UNIT_COVERAGE_ROOT` → compat entries only
-- nix: `lib.devShell { pkgs, src, packages ? [] }` → devShell w/ hk, pkl, git, pklith & packages from `nix/pklith.nix`, all from pklith's catalog; shellHook points `core.hooksPath` at seeded `.githooks/` only when `hk.pkl` exists (V22). replaces set-and-setting `mkDevShells`
+- nix: `lib.devShell { pkgs, src, packages ? [] }` → devShell w/ hk, pkl, git, pklith & packages from `nix/pklith.nix`, all from pklith's catalog; shellHook points `core.hooksPath` at seeded `.githooks/` only when `hk.pkl` exists (V22). replaces set-and-setting `mkDevShells`; rustc → + rust-analyzer, `RUST_SRC_PATH` (V37)
 - nix: `packages.<system>.default` = `pklith` (bin `pklith`); `packages.<system>.compat` = legacy entry names
 
 ## §R RESEARCH
@@ -130,6 +130,7 @@ V33: emitted bytes change for the same inputs → ≥ minor version & a `CHANGEL
 V34: cutover (T44, T48, T60) only after a PARALLEL RUN: pklith & the tool it replaces judge the same repos, verdict diff = 0 or each diff explained in §B
 V35: hk evaluates hk.pkl w/ its own Pkl implementation (pklr) by default; the step set hk sees ! equal the set `pkl eval` sees, gated. a construct pklr mishandles ⊥ used
 V36: ∀ step in ∀ hook of the evaluated hk.pkl has a command (`check` | `check_diff` | `check_list_files` | `fix`); a commandless step → `hk-parity` fails naming hook & step, ⊥ filtered. a deliberate one ! listed w/ reason (none today)
+V37: shell w/ rustc carries rust-analyzer & `RUST_SRC_PATH`; ⊥ rustc → neither; ⊥ duplicate
 
 ## §T TASKS
 
@@ -211,6 +212,7 @@ T74|x|x86_64-darwin in flake `systems` (age-plugin-se T32). microlith, itok ⊥ 
 T75|.|OWNER: x86_64-darwin CI job; cold cache|V8
 T76|.|nixpkgs 26.05 = last w/ x86_64-darwin (warned 2026-10-21): decide before bump past it|T74
 T77|x|bench budgets scale by calibration (#114)|V27
+T78|.|rustc in `lib.devShell` & own devShell → + rust-analyzer, `RUST_SRC_PATH` (`nix/rust-shell.nix`); `checks.devshell` asserts|V37
 
 ## §B BUGS
 
