@@ -100,44 +100,9 @@
           // own pkgs;
       });
 
-      # The dev shell a pklith consumer enters (root §C): hk, pkl, git and pklith,
-      # plus every package its generated `nix/pklith.nix` names, all from
-      # pklith's pinned catalog so the tools are the ones pklith was proven
-      # against. Hooks are switched on only once `hk.pkl` exists, so no stub
-      # config ever gates a commit (V22); `pklith seed` writes the tracked
-      # `.githooks/` they point at.
-      lib.devShell =
-        {
-          pkgs,
-          src,
-          packages ? [ ],
-        }:
-        let
-          system = pkgs.stdenv.hostPlatform.system;
-          supported =
-            self.legacyPackages.${system}
-              or (throw "pklith: lib.devShell supports ${builtins.concatStringsSep ", " systems}, not ${system}");
-          shellPkgs = pkgs.extend nix-cargo-release.overlays.default;
-          catalog = supported.catalog // {
-            cargo-release = shellPkgs.cargo-release;
-          };
-          generated = src + "/nix/pklith.nix";
-        in
-        shellPkgs.mkShell {
-          packages = [
-            catalog.hk
-            catalog.pkl
-            catalog.git
-            self.packages.${system}.default
-          ]
-          ++ (if builtins.pathExists generated then import generated catalog else [ ])
-          ++ packages;
-          shellHook = ''
-            if [ -f hk.pkl ] && [ -d .githooks ] && [ "$(git config --local core.hooksPath)" != .githooks ]; then
-              git config --local core.hooksPath .githooks
-            fi
-          '';
-        };
+      # The dev shell a pklith consumer enters (root §I), in nix/dev-shell.nix
+      # so flake.nix stays under 10 KiB.
+      lib.devShell = import ./nix/dev-shell.nix { inherit self systems nix-cargo-release; };
 
       # lib.devShell on this repository: its tools are on PATH, and its hook
       # rule holds on a repository with and without `hk.pkl` (T61), in
