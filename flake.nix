@@ -133,6 +133,11 @@
               pkgs.rust-analyzer
             ];
           };
+          alone = self.lib.devShell {
+            inherit pkgs;
+            src = ./.;
+            packages = [ pkgs.rust-analyzer ];
+          };
         };
       });
 
