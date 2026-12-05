@@ -130,7 +130,7 @@ V33: emitted bytes change for the same inputs → ≥ minor version & a `CHANGEL
 V34: cutover (T44, T48, T60) only after a PARALLEL RUN: pklith & the tool it replaces judge the same repos, verdict diff = 0 or each diff explained in §B
 V35: hk evaluates hk.pkl w/ its own Pkl implementation (pklr) by default; the step set hk sees ! equal the set `pkl eval` sees, gated. a construct pklr mishandles ⊥ used
 V36: ∀ step in ∀ hook of the evaluated hk.pkl has a command (`check` | `check_diff` | `check_list_files` | `fix`); a commandless step → `hk-parity` fails naming hook & step, ⊥ filtered. a deliberate one ! listed w/ reason (none today)
-V37: shell w/ rustc carries rust-analyzer & `RUST_SRC_PATH`; ⊥ rustc → neither; ⊥ duplicate
+V37: shell w/ rustc gains rust-analyzer & `RUST_SRC_PATH`; ⊥ rustc → neither added, caller packages pass through unchanged; ⊥ duplicate
 
 ## §T TASKS
 
