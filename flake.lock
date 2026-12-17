@@ -128,11 +128,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797329395,
-        "narHash": "sha256-jl0WTw9VPwpa2FaoohjsSdOQXyZDxCBrgN4eKiPliyI=",
+        "lastModified": 1797424064,
+        "narHash": "sha256-mz7b4v+Tn1kjQvrtLDTCZ5PSNqNEEBhrLVheV8qZB/M=",
         "owner": "pr0d1r2",
         "repo": "nix-hk",
-        "rev": "471e6823725145ad5a16c3f0d3243aef1f784f95",
+        "rev": "a967426effb5d1de1448684ea279f9b63ef0fedd",
         "type": "github"
       },
       "original": {
